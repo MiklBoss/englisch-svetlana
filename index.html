@@ -5,6 +5,8 @@
 <meta name="theme-color" content="#24345d"><title>Englischtraining · Svetlana · Klasse 6</title>
 <style>
 :root{font-family:system-ui,'Segoe UI',sans-serif;color:#202842;background:#f4f6fc;line-height:1.5}*{box-sizing:border-box}body{margin:0}button,input,select,textarea{font:inherit}button{cursor:pointer}button:focus-visible,input:focus-visible,select:focus-visible,textarea:focus-visible{outline:3px solid #f1b83f;outline-offset:2px}header{background:#24345d;color:white;padding:18px max(18px,calc((100vw - 1050px)/2))}header h1{font-size:clamp(1.5rem,4vw,2.25rem);margin:0}header p{margin:2px 0 0;color:#dce5ff}nav{display:flex;gap:7px;overflow:auto;padding:10px max(18px,calc((100vw - 1050px)/2));background:white;border-bottom:1px solid #dce1f0}nav button{white-space:nowrap;background:transparent;border:0;padding:9px 13px;border-radius:12px;font-weight:700;color:#27385f}nav button.active,nav button:hover{background:#dfe9ff}main{max-width:1050px;margin:25px auto 70px;padding:0 18px}h2{margin:0 0 12px;font-size:1.55rem}h3{margin:0 0 8px}p{margin:8px 0}section[hidden],div[hidden]{display:none!important}.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(240px,1fr));gap:14px}.card{background:white;border:1px solid #dbe1ed;border-radius:18px;padding:20px;box-shadow:0 3px 12px #25375b0a;margin-bottom:14px}.card p{color:#47536b}.hero{background:#24345d;color:white}.hero p{color:#e2e8ff}.pill{display:inline-block;background:#e5edff;color:#263e75;padding:4px 10px;border-radius:50px;font-size:.8rem;font-weight:700}.btn{border:0;border-radius:11px;padding:10px 16px;background:#334f9b;color:white;font-weight:700;min-height:44px}.btn:hover{background:#233a77}.btn.secondary{background:#e5edff;color:#223b78}.btn.danger{background:#fff0eb;color:#9d3428}.row{display:flex;gap:10px;align-items:center;flex-wrap:wrap}.stack{display:grid;gap:10px}input,select,textarea{border:1px solid #9aa7bc;border-radius:10px;padding:10px 12px;min-height:44px;background:white;color:#202842;max-width:100%}textarea{width:100%;min-height:120px}.wide{width:100%}.muted{color:#57647b}.tip{background:#eaf0ff;border-left:4px solid #4968b4;padding:11px 14px;border-radius:5px 10px 10px 5px}.example{font-size:1.15rem;background:#f5f7fc;padding:12px 15px;border-radius:10px}.answer{border-radius:10px;padding:10px 13px;background:#f5f7fc}.answer.ok{background:#e4f5e9;color:#166135}.answer.bad{background:#fff0eb;color:#94372b}.choices{display:grid;gap:8px}.choices label{display:flex;align-items:center;gap:9px;padding:10px;border:1px solid #d8deec;border-radius:9px;cursor:pointer}.choices input{min-height:auto}.lesson-list{display:flex;gap:7px;flex-wrap:wrap;margin-bottom:15px}.lesson-list button{border:1px solid #ccd6ed;border-radius:10px;background:white;padding:8px 11px;color:#223b78}.lesson-list button.active{background:#334f9b;color:white}.mini{font-size:.9rem}.vocab-list{display:grid;grid-template-columns:repeat(auto-fit,minmax(230px,1fr));gap:8px}.word{padding:11px;background:#f5f7fc;border-radius:10px}.word strong{color:#263e75}.word button{float:right;border:0;background:transparent;color:#a13d31;font-weight:700}.stats{font-weight:700;color:#293f79}.reading{background:#f6f8ff;padding:20px;border-radius:12px;max-width:70ch}.source{font-size:.85rem;border-top:1px solid #dce1f0;padding-top:13px;margin-top:24px}a{color:#294da0}@media(max-width:650px){.card{padding:16px}main{margin-top:16px}}
+.quest{border-top:4px solid #8758ba}.quest-meter{display:flex;gap:.75rem;align-items:center;flex-wrap:wrap}
+.quest-meter progress{width:min(100%,14rem)}.quest details{margin-top:1rem}.quest summary{cursor:pointer}.quest ul{padding-left:1.3rem}
 </style>
 <link rel="manifest" href="./manifest.webmanifest"><link rel="icon" href="./icons/icon-192.png"><link rel="apple-touch-icon" href="./icons/icon-192.png">
 </head>
@@ -12,7 +14,17 @@
 <header><h1>English with Svetlana</h1><p>Gesamtschule · Klasse 6 · in kleinen Schritten lernen</p></header>
 <nav aria-label="Bereiche"><button data-page="start" class="active">Start</button><button data-page="lessons">Lernen</button><button data-page="words">Wörter</button><button data-page="quiz">Test</button><button data-page="skills">Lesen &amp; Hören</button><button data-page="write">Schreiben</button></nav>
 <main>
-<section id="start"><div class="card hero"><span class="pill">10–15 Minuten am Tag</span><h2 style="margin-top:12px">Hallo, Svetlana!</h2><p>Wähle ein Thema, lies die Regel, löse eine Aufgabe und wiederhole deine Fehler. Du kannst alles auch ohne Internet nutzen.</p><button class="btn" data-go="lessons">Erste Lektion öffnen</button></div><div class="grid"><div class="card"><h3>Dein Fortschritt</h3><p id="stats" class="stats"></p><button class="btn secondary" data-go="quiz">Kurzen Test starten</button></div><div class="card"><h3>So übst du</h3><p>1. Regel lesen · 2. selbst antworten · 3. Lösung prüfen · 4. Fehler noch einmal üben.</p></div><div class="card"><h3>Für die Schule</h3><p>Trage Wörter aus deinem aktuellen Schulbuch ein. Wähle im Test genau das Thema deiner nächsten Klassenarbeit.</p></div></div></section>
+<section id="start"><div class="card hero"><span class="pill">10–15 Minuten am Tag</span><h2 style="margin-top:12px">Hallo, Svetlana!</h2><p>Wähle ein Thema, lies die Regel, löse eine Aufgabe und wiederhole deine Fehler. Du kannst alles auch ohne Internet nutzen.</p><button class="btn" data-go="lessons">Erste Lektion öffnen</button></div>
+<div class="card quest">
+  <h2>Meine Englisch-Mission</h2>
+  <div class="quest-meter"><strong id="quest-xp">0 XP</strong><progress id="quest-bar" value="0" max="10" aria-label="Fortschritt zum ersten Tierfreund"></progress></div>
+  <label for="quest-pet">Dein Tierfreund:</label> <select id="quest-pet"><option value="penguin">🐧 Pinguin</option><option value="rabbit">🐰 Hase</option><option value="fox">🦊 Fuchs</option></select>
+  <p class="muted">3 XP für eine abgeschlossene Lektion, 20 XP für ein gelerntes Thema, 5 XP für einen vollständigen Mini-Test. Fehler kosten keine XP. Ein Thema gilt als gelernt, wenn alle Aufgaben gelöst sind und du mindestens fünf richtige Antworten an mindestens zwei Tagen hast. Pro Aufgabe und Tag zählt höchstens eine richtige Antwort.</p>
+  <p id="quest-due" role="status"></p><button class="btn secondary" id="quest-start">Jetzt wiederholen</button>
+  <details><summary>Lernübersicht für Eltern</summary><ul><li id="quest-counts"></li><li id="quest-accuracy"></li><li id="quest-learned"></li><li id="quest-needs"></li></ul><p class="muted" id="quest-store">Nur auf diesem Gerät. Es werden keine Lernresultate übertragen.</p></details>
+</div>
+<div class="grid"><div class="card"><h3>Dein Fortschritt</h3><p id="stats" class="stats"></p><button class="btn secondary" data-go="quiz">Kurzen Test starten</button></div><div class="card"><h3>So übst du</h3><p>1. Regel lesen · 2. selbst antworten · 3. Lösung prüfen · 4. Fehler noch einmal üben.</p></div><div class="card"><h3>Für die Schule</h3><p>Trage Wörter aus deinem aktuellen Schulbuch ein. Wähle im Test genau das Thema deiner nächsten Klassenarbeit.</p></div></div></section>
+<section id="repeat" hidden><div class="card quest"><h2 tabindex="-1" id="quest-review-title">Wiederholung</h2><div id="quest-review-task"></div><button class="btn secondary" data-go="start">Zurück zur Mission</button></div></section>
 <section id="lessons" hidden><h2>Grammatik verstehen</h2><p class="muted">Die Themen entsprechen den Kompetenzen bis Ende Klasse 6. Die Reihenfolge in deiner Schule kann anders sein.</p><div id="lesson-nav" class="lesson-list"></div><article id="lesson-card" class="card"></article></section>
 <section id="words" hidden><h2>Wörter lernen</h2><p class="muted">Starterwörter für Alltag und Schule. Dein Schulbuch bestimmt die konkreten Vokabeln.</p><div class="card stack"><div class="row"><input id="word-search" placeholder="Englisch oder Deutsch suchen" aria-label="Wörter suchen"><select id="word-category" aria-label="Kategorie"></select><span id="word-count" class="mini"></span></div><div id="word-list" class="vocab-list"></div></div><div class="card stack"><h3>Eigene Wörter hinzufügen</h3><div class="row"><input id="new-en" placeholder="English" aria-label="Englisches Wort"><input id="new-de" placeholder="Deutsch" aria-label="Deutsche Übersetzung"><input id="new-cat" placeholder="Thema (optional)" aria-label="Thema"></div><button id="add-word" class="btn">Wort speichern</button><p id="word-note" class="mini" role="status"></p><p class="muted mini">Eigene Wörter und Ergebnisse bleiben nur in diesem Browser gespeichert. Beim Löschen der Browserdaten gehen sie verloren.</p></div><div class="card"><h3>Wörter abfragen</h3><p>Wähle oben ein Thema. Die Abfrage verwendet die sichtbaren Wörter.</p><button id="word-start" class="btn">5 Wörter üben</button><div id="word-practice" class="stack" style="margin-top:12px"></div></div></section>
 <section id="quiz" hidden><h2>Mini-Test</h2><div class="card row"><label for="quiz-topic">Thema</label><select id="quiz-topic"></select><button id="quiz-start" class="btn">Test starten</button></div><div id="quiz-body"></div></section>
@@ -43,20 +55,164 @@ const baseWords=[
 ['went','ging','Verben'],['saw','sah','Verben'],['had','hatte','Verben'],['made','machte','Verben'],['bought','kaufte','Verben'],['wrote','schrieb','Verben'],['ate','aß','Verben'],['drank','trank','Verben'],['played','spielte','Verben'],['watched','schaute','Verben']];
 const key='svetlana-english-6-v1';let state={words:[],attempts:0,correct:0};try{const saved=JSON.parse(localStorage.getItem(key));if(saved&&typeof saved==='object')state={...state,...saved}}catch{}if(!Array.isArray(state.words))state.words=[];
 function save(){try{localStorage.setItem(key,JSON.stringify(state))}catch{}}function esc(s){return String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]))}function shuffle(a){return [...a].sort(()=>Math.random()-.5)}function pick(a,n){return shuffle(a).slice(0,n)}function stats(){document.querySelector('#stats').textContent=`${state.correct} richtige Antworten von ${state.attempts} Versuchen. Eigene Wörter: ${state.words.length}.`}
-function page(id){document.querySelectorAll('main > section').forEach(e=>e.hidden=e.id!==id);document.querySelectorAll('nav button').forEach(b=>b.classList.toggle('active',b.dataset.page===id));window.scrollTo(0,0);if(id==='words')renderWords();if(id==='start')stats()}
+const questKey='svetlana-english-mission-v1';
+const emptyQuest=()=>({xp:0,pet:'penguin',topics:{},review:{},tests:0,seconds:0,answered:0,right:0});
+let quest=emptyQuest(), questSaved=true;
+try{const old=JSON.parse(localStorage.getItem(questKey));if(old&&old.topics&&old.review)quest={...quest,...old}}catch{}
+const pets={penguin:'🐧 Pinguin',rabbit:'🐰 Hase',fox:'🦊 Fuchs'};
+const variants=[
+ [['My sister ___ tennis on Saturdays.','plays','play','played'],['___ he read comics?','Does','Do','Is'],['We ___ eat lunch at school on Fridays.','do not','does not','is not']],
+ [['Look! Mia ___ a story.','is reading','reads','read'],['We ___ basketball right now.','are playing','plays','play'],['___ you watching the game?','Are','Do','Is']],
+ [['Last Saturday we ___ to the park.','went','go','goed'],['Did he ___ the match?','watch','watched','watches'],['I ___ my uncle yesterday.','visited','visit','visits']],
+ [['I ___ help you tomorrow.','will','am','was'],['He will ___ to the party later.','come','comes','came'],['___ you phone me tomorrow?','Will','Do','Did']],
+ [['Does Mia play tennis? Yes, she ___.','does','do','is'],['Did they visit you? No, they ___.','did not','do not','are not'],['___ he reading a comic?','Is','Does','Do']],
+ [['Three ___ are in the garden.','children','childs','child'],['This is ___ book.','Sam’s','Sams','Sam'],['The roof ___ the school is blue.','of','at','with']],
+ [['This is Mia. ___ is my classmate.','She','Her','He'],['I have ___ apple.','an','a','some'],['Have you got ___ books?','any','an','a']],
+ [['This box is ___ than that one.','heavier','heavy','heaviest'],['This is the ___ film of the year.','best','better','good'],['An elephant is ___ than a horse.','bigger','biggest','big']],
+ [['You must ___ the dishes.','do','to do','does'],['___ open that window!','Don’t','Doesn’t','Not'],['He ___ speak French.','can','cans','can to']],
+ [['We stayed inside ___ it was raining.','because','or','but'],['He ___ walks to school.','often','walks often','is often'],['Would you like water ___ milk?','or','because','so']]
+];
+const readingVariants=[
+ ['Who was with Sam at the park?','Mia','Alex','grandparents'],
+ ['What made Sam and Mia go into a café?','It started to rain.','They were tired.','It was dark.'],
+ ['Which drink did Sam have?','Apple juice','Water','Tea'],
+ ['Who is Sam going to visit next weekend?','grandparents','Alex','Mia']
+];
+const questDay=(plus=0)=>{const d=new Date();d.setDate(d.getDate()+plus);return [d.getFullYear(),d.getMonth()+1,d.getDate()].map((n,i)=>String(n).padStart(i?2:4,'0')).join('-')};
+function saveQuest(){
+ try{localStorage.setItem(questKey,JSON.stringify(quest));questSaved=true}catch{questSaved=false}
+ document.querySelector('#quest-store').textContent=questSaved?'Nur auf diesem Gerät. Es werden keine Lernresultate übertragen.':'Speichern ist nicht möglich. Der Spielstand gilt nur für diese Sitzung.';
+}
+const qNode=id=>document.getElementById(id);
+const grammarRef=(topic,item)=>({type:'grammar',topic,item});
+const readRef=i=>({type:'reading',item:i});
+const wordId=w=>JSON.stringify([w[0],w[1]]);
+const wordRef=w=>({type:'word',word:wordId(w)});
+const refId=ref=>ref.type==='grammar'?`g:${ref.topic}:${ref.item}`:ref.type==='reading'?`r:${ref.item}`:'w:'+ref.word;
+const originalFor=ref=>ref.type==='grammar'?lessons[ref.topic]?.q[ref.item]:ref.type==='reading'?readQs[ref.item]:null;
+const topicState=topic=>quest.topics[topic]??={solved:{},dates:{},first:0,lesson:false,mastered:false};
+function observeAnswer(ref,ok,review=false){
+ if(!ref)return 0;
+ const today=questDay(), id=refId(ref), entry=quest.review[id];
+ let earned=0;
+ quest.answered++;
+ if(ok)quest.right++;
+ if(!ok){
+   // A due review only moves forward after a correct answer.
+   quest.review[id]={ref,stage:0,due:questDay(1)};
+ }else{
+   if(review && entry && entry.due<=today){
+     if(entry.stage>=2)delete quest.review[id];
+     else quest.review[id]={ref,stage:entry.stage+1,due:questDay(entry.stage===0?3:7)};
+   }
+   if(ref.type==='grammar'){
+     const p=topicState(ref.topic), item=ref.item;
+     p.solved[item]=true;
+     if(!p.mastered && p.dates[item]!==today){p.first++;p.dates[item]=today;p.firstDay??=today}
+     if(!p.lesson&&Object.keys(p.solved).length===lessons[ref.topic].q.length){p.lesson=true;earned+=3}
+     if(!p.mastered&&p.lesson&&p.first>=5&&p.firstDay!==today){p.mastered=true;earned+=20}
+   }
+ }
+ quest.xp+=earned;
+ saveQuest();
+ if(!qNode('start').hidden)renderQuest();
+ return earned;
+}
+const dueEntries=()=>Object.values(quest.review).filter(e=>e.due<=questDay()).sort((a,b)=>a.due.localeCompare(b.due));
+function refLabel(ref){return ref.type==='grammar'?lessons[ref.topic].name:ref.type==='word'?'Wortschatz':'Lesen & Hören'}
+function renderQuest(){
+ const badge=qNode('quest-xp'),due=dueEntries();
+ badge.textContent=`${quest.xp} XP · ${quest.xp>=10?(pets[quest.pet]||pets.penguin)+' ist dabei!':'Tierfreund ab 10 XP'}`;
+ qNode('quest-bar').value=Math.min(quest.xp,10);
+ qNode('quest-pet').value=quest.pet;
+ const next=Object.values(quest.review).map(e=>e.due).sort()[0];
+ qNode('quest-due').textContent=due.length?`${due.length} Wiederholung(en) sind bereit.`:next?`Nächste Wiederholung: ${next.split('-').reverse().join('.')}.`:'Noch nichts zu wiederholen.';
+ qNode('quest-start').disabled=!due.length;
+ const items=Object.entries(quest.topics);
+ const mastered=items.filter(([,p])=>p.mastered).map(([i])=>lessons[Number(i)].name);
+ const practice=[...new Set(Object.values(quest.review).map(e=>refLabel(e.ref)))];
+ qNode('quest-counts').textContent=`${items.filter(([,p])=>p.lesson).length} Lektion(en) fertig · ${quest.tests} Test(s) abgeschlossen · ${Math.floor(quest.seconds/60)} aktive Minuten`;
+ qNode('quest-accuracy').textContent=`${quest.right} / ${quest.answered} Antworten richtig seit Start der Mission`;
+ qNode('quest-learned').textContent='Gelernt: '+(mastered.join(', ')||'noch keine Themen');
+ qNode('quest-needs').textContent='Zum Wiederholen: '+(practice.join(', ')||'nichts offen');
+}
+qNode('quest-pet').addEventListener('change',e=>{quest.pet=e.target.value;saveQuest();renderQuest()});
+let activityAt=-Infinity, tickAt=performance.now(), secondsPending=0, currentScreen='start';
+for(const event of ['pointerdown','keydown','input']){
+ document.addEventListener(event,e=>{if(e.isTrusted&&!e.repeat)activityAt=performance.now()},{passive:true});
+}
+function countActive(flush=false){
+ const now=performance.now();
+ if(currentScreen!=='start'&&document.visibilityState==='visible'&&now-activityAt<60000)secondsPending+=Math.min(5,(now-tickAt)/1000);
+ tickAt=now;
+ if(secondsPending>=15||flush&&secondsPending>=1){const s=Math.floor(secondsPending);quest.seconds+=s;secondsPending-=s;saveQuest()}
+}
+setInterval(countActive,5000);
+document.addEventListener('visibilitychange',()=>{countActive(true);if(document.hidden)activityAt=-Infinity;else if(currentScreen==='start')renderQuest()});
+window.addEventListener('pagehide',()=>countActive(true));
+function showQuestReview(){
+ const root=qNode('quest-review-task'),entry=dueEntries()[0];
+ if(!entry){root.innerHTML='<p class="answer ok">Für heute bist du fertig!</p>';return}
+ const {ref,stage}=entry;
+ root.replaceChildren();
+ const label=document.createElement('p');label.textContent=refLabel(ref);root.append(label);
+ const body=document.createElement('div');root.append(body);
+ const advance=()=>showQuestReview();
+ if(ref.type!=='word'){
+   const q=stage%2 ? originalFor(ref) : ref.type==='grammar' ? variants[ref.topic]?.[ref.item]||originalFor(ref) : readingVariants[ref.item];
+   if(!q)return;
+   body.innerHTML=taskMarkup(q);
+   const reading=ref.type==='reading';
+   if(reading){
+     const details=document.createElement('details'), summary=document.createElement('summary');
+     summary.textContent='Text zur Aufgabe';details.append(summary,qNode('reading-text').cloneNode(true));
+     details.lastChild.removeAttribute('id');root.prepend(details);
+   }
+   wireTask(body,q,()=>{},ref,true);
+   body.addEventListener('advance',advance,{once:true});
+   return;
+ }
+ const word=allWords().find(w=>wordId(w)===ref.word);
+ if(!word){delete quest.review[refId(ref)];saveQuest();advance();return}
+ const answer=stage%2?word[0]:word[1];
+ body.innerHTML=`<p><strong>${stage%2?'Deutsch':'Englisch'}:</strong> ${esc(stage%2?word[1]:word[0])}</p>
+ <form><label>Übersetzung <input autocomplete="off" required></label> <button class="btn">Prüfen</button></form>
+ <p class="answer" role="status" hidden></p><button class="btn secondary" hidden>Weiter</button>`;
+ const form=body.querySelector('form'), input=body.querySelector('input'), next=body.querySelector('.secondary'), status=body.querySelector('[role=status]');
+ form.onsubmit=e=>{
+   e.preventDefault();if(!input.value.trim()||input.disabled)return;
+   const ok=input.value.trim().toLocaleLowerCase()===answer.toLocaleLowerCase();
+   state.attempts++;if(ok)state.correct++;save();stats();
+   observeAnswer(ref,ok,true); input.disabled=true; form.querySelector('button').disabled=true;
+   status.classList.add(ok?'ok':'bad');status.hidden=false;status.textContent=ok?'Richtig!':`Die Lösung ist: ${answer}`;next.hidden=false;
+ };
+ next.onclick=advance;
+}
+qNode('quest-start').onclick=()=>{page('repeat');showQuestReview();qNode('quest-review-title').focus()};
+function page(id){countActive(true);currentScreen=id;document.querySelectorAll('main > section').forEach(e=>e.hidden=e.id!==id);document.querySelectorAll('nav button').forEach(b=>b.classList.toggle('active',b.dataset.page===id));window.scrollTo(0,0);if(id==='words')renderWords();if(id==='start'){stats();renderQuest()}}
 document.querySelectorAll('[data-page]').forEach(b=>b.onclick=()=>page(b.dataset.page));document.querySelectorAll('[data-go]').forEach(b=>b.onclick=()=>page(b.dataset.go));
 let lessonIndex=0;function renderLesson(){const l=lessons[lessonIndex];document.querySelector('#lesson-nav').innerHTML=lessons.map((x,i)=>`<button data-lesson="${i}" class="${i===lessonIndex?'active':''}">${esc(x.name)}</button>`).join('');document.querySelectorAll('[data-lesson]').forEach(b=>b.onclick=()=>{lessonIndex=+b.dataset.lesson;renderLesson()});document.querySelector('#lesson-card').innerHTML=`<span class="pill">Lektion ${lessonIndex+1}/${lessons.length}</span><h2 style="margin-top:12px">${esc(l.name)}</h2><p>${esc(l.rule)}</p><p class="example">${esc(l.ex)}</p><p class="tip">${esc(l.tip)}</p><h3 style="margin-top:20px">Probiere es selbst</h3><div id="lesson-task"></div>`;newLessonTask()}
 function taskMarkup(q){const options=shuffle(q.slice(1));return `<p><strong>${esc(q[0])}</strong></p><div class="choices">${options.map((o,i)=>`<label><input type="radio" name="choice" value="${esc(o)}"> ${esc(o)}</label>`).join('')}</div><div class="row" style="margin-top:12px"><button class="btn check">Antwort prüfen</button><button class="btn secondary next" hidden>Nächste Aufgabe</button></div><p class="answer result" role="status" hidden></p>`}
-function newLessonTask(){const q=pick(lessons[lessonIndex].q,1)[0],box=document.querySelector('#lesson-task');box.innerHTML=taskMarkup(q);wireTask(box,q)}
-function wireTask(box,q,onDone){box.querySelector('.check').onclick=()=>{const choice=box.querySelector('input:checked');if(!choice){const r=box.querySelector('.result');r.hidden=false;r.textContent='Wähle zuerst eine Antwort.';return}const ok=choice.value===q[1],r=box.querySelector('.result');state.attempts++;if(ok)state.correct++;save();stats();r.hidden=false;r.className='answer result '+(ok?'ok':'bad');r.textContent=ok?'Richtig!':'Noch einmal merken: '+q[1];box.querySelectorAll('input').forEach(x=>x.disabled=true);box.querySelector('.check').disabled=true;box.querySelector('.next').hidden=false;if(onDone)onDone(ok)};box.querySelector('.next').onclick=()=>onDone?box.querySelector('.next').dispatchEvent(new CustomEvent('advance',{bubbles:true})):newLessonTask()}
-const allWords=()=>[...baseWords,...state.words];function renderWords(){const cat=document.querySelector('#word-category'),old=cat.value,cats=['Alle',...new Set(allWords().map(w=>w[2]))];cat.innerHTML=cats.map(x=>`<option>${esc(x)}</option>`).join('');cat.value=cats.includes(old)?old:'Alle';const query=document.querySelector('#word-search').value.trim().toLocaleLowerCase(),visible=allWords().filter(w=>(cat.value==='Alle'||w[2]===cat.value)&&w.some(v=>v.toLocaleLowerCase().includes(query)));document.querySelector('#word-count').textContent=`${visible.length} Wörter`;document.querySelector('#word-list').innerHTML=visible.map(w=>`<div class="word"><strong>${esc(w[0])}</strong> — ${esc(w[1])}<br><small>${esc(w[2])}</small>${state.words.includes(w)?`<button data-remove="${state.words.indexOf(w)}" aria-label="Wort löschen: ${esc(w[0])}">×</button>`:''}</div>`).join('')||'<p>Keine Wörter gefunden.</p>';document.querySelectorAll('[data-remove]').forEach(b=>b.onclick=()=>{state.words.splice(+b.dataset.remove,1);save();renderWords()});return visible}
+let lastLessonQuestion=-1, lastLessonTopic=-1;
+function newLessonTask(){
+ const topic=lessonIndex, questions=lessons[topic].q, progress=topicState(topic);
+ const available=questions.map((_,i)=>i).filter(i=>questions.length===1||lastLessonTopic!==topic||i!==lastLessonQuestion);
+ const priority=available.filter(i=>!progress.solved[i]||progress.dates[i]!==questDay());
+ const i=pick(priority.length?priority:available,1)[0], q=questions[i], box=qNode('lesson-task');
+ lastLessonQuestion=i;lastLessonTopic=topic;
+ box.innerHTML=taskMarkup(q);
+ const notice=document.createElement('p');notice.className='muted';notice.textContent=`${quest.xp} XP · Lektion: ${Object.keys(progress.solved).length}/${questions.length}`;box.prepend(notice);
+ wireTask(box,q,null,grammarRef(topic,i));
+}
+function wireTask(box,q,onDone,ref,review=false){let answered=false;box.querySelector('.check').onclick=()=>{if(answered)return;const choice=box.querySelector('input:checked');if(!choice){const r=box.querySelector('.result');r.hidden=false;r.textContent='Wähle zuerst eine Antwort.';return}answered=true;const ok=choice.value===q[1],r=box.querySelector('.result');state.attempts++;if(ok)state.correct++;save();stats();r.hidden=false;r.className='answer result '+(ok?'ok':'bad');const earned=observeAnswer(ref,ok,review);r.textContent=ok?'Richtig!'+(earned?` +${earned} XP!`:''):'Noch einmal merken: '+q[1];box.querySelectorAll('input').forEach(x=>x.disabled=true);box.querySelector('.check').disabled=true;box.querySelector('.next').hidden=false;if(onDone)onDone(ok)};box.querySelector('.next').onclick=()=>onDone?box.querySelector('.next').dispatchEvent(new CustomEvent('advance',{bubbles:true})):newLessonTask()}
+const allWords=()=>[...baseWords,...state.words];function renderWords(){const cat=document.querySelector('#word-category'),old=cat.value,cats=['Alle',...new Set(allWords().map(w=>w[2]))];cat.innerHTML=cats.map(x=>`<option>${esc(x)}</option>`).join('');cat.value=cats.includes(old)?old:'Alle';const query=document.querySelector('#word-search').value.trim().toLocaleLowerCase(),visible=allWords().filter(w=>(cat.value==='Alle'||w[2]===cat.value)&&w.some(v=>v.toLocaleLowerCase().includes(query)));document.querySelector('#word-count').textContent=`${visible.length} Wörter`;document.querySelector('#word-list').innerHTML=visible.map(w=>`<div class="word"><strong>${esc(w[0])}</strong> — ${esc(w[1])}<br><small>${esc(w[2])}</small>${state.words.includes(w)?`<button data-remove="${state.words.indexOf(w)}" aria-label="Wort löschen: ${esc(w[0])}">×</button>`:''}</div>`).join('')||'<p>Keine Wörter gefunden.</p>';document.querySelectorAll('[data-remove]').forEach(b=>b.onclick=()=>{const [removed]=state.words.splice(+b.dataset.remove,1);if(removed&&!allWords().some(w=>wordId(w)===wordId(removed))){delete quest.review[refId(wordRef(removed))];saveQuest()}save();renderWords()});return visible}
 document.querySelector('#word-search').oninput=renderWords;document.querySelector('#word-category').onchange=renderWords;document.querySelector('#add-word').onclick=()=>{const en=document.querySelector('#new-en'),de=document.querySelector('#new-de'),cat=document.querySelector('#new-cat'),note=document.querySelector('#word-note');if(!en.value.trim()||!de.value.trim()){note.textContent='Bitte Englisch und Deutsch eingeben.';return}const word=[en.value.trim(),de.value.trim(),cat.value.trim()||'Meine Wörter'];if(allWords().some(w=>w[0].toLowerCase()===word[0].toLowerCase()&&w[1].toLowerCase()===word[1].toLowerCase())){note.textContent='Dieses Wort ist schon vorhanden.';return}state.words.push(word);save();en.value=de.value=cat.value='';note.textContent='Wort gespeichert.';renderWords()};
-document.querySelector('#word-start').onclick=()=>{const list=pick(renderWords(),5),box=document.querySelector('#word-practice');if(!list.length){box.textContent='Wähle zuerst Wörter aus.';return}let i=0;function show(){const w=list[i];box.innerHTML=`<p><strong>${i+1}/${list.length} · Deutsch:</strong> ${esc(w[1])}</p><input id="word-answer" aria-label="Englisches Wort" autocomplete="off" placeholder="English"><div class="row"><button class="btn" id="word-check">Prüfen</button><button class="btn secondary" id="word-next" hidden>Weiter</button></div><p id="word-result" class="answer" hidden role="status"></p>`;document.querySelector('#word-check').onclick=()=>{const val=document.querySelector('#word-answer').value.trim(),r=document.querySelector('#word-result');if(!val){r.hidden=false;r.textContent='Schreibe zuerst ein Wort.';return}const ok=val.toLowerCase()===w[0].toLowerCase();state.attempts++;if(ok)state.correct++;save();stats();r.hidden=false;r.className='answer '+(ok?'ok':'bad');r.textContent=ok?'Richtig!':`Die Lösung ist: ${w[0]}`;document.querySelector('#word-check').disabled=true;document.querySelector('#word-next').hidden=false};document.querySelector('#word-answer').onkeydown=e=>{if(e.key==='Enter')document.querySelector('#word-check').click()};document.querySelector('#word-next').onclick=()=>{i++;if(i<list.length)show();else box.innerHTML='<p class="answer ok">Geschafft! Du kannst eine neue Runde starten.</p>'}}show()};
-document.querySelector('#quiz-topic').innerHTML='<option value="all">Alle Themen</option>'+lessons.map((l,i)=>`<option value="${i}">${esc(l.name)}</option>`).join('');document.querySelector('#quiz-start').onclick=()=>{const selected=document.querySelector('#quiz-topic').value,pool=selected==='all'?lessons.flatMap(l=>l.q):lessons[+selected].q,questions=pick(pool,Math.min(8,pool.length));let score=0,i=0;const root=document.querySelector('#quiz-body');function show(){if(i===questions.length){root.innerHTML=`<div class="card"><h3>Ergebnis: ${score}/${questions.length}</h3><p>${score===questions.length?'Super!': 'Lies die Erklärung zu deinen Fehlern und versuche es erneut.'}</p><button class="btn secondary" data-review>Zum Lernen</button></div>`;root.querySelector('[data-review]').onclick=()=>page('lessons');return}root.innerHTML=`<div class="card"><span class="pill">Frage ${i+1}/${questions.length}</span><div id="quiz-task"></div></div>`;const box=root.querySelector('#quiz-task');box.innerHTML=taskMarkup(questions[i]);wireTask(box,questions[i],ok=>{if(ok)score++});box.addEventListener('advance',()=>{i++;show()},{once:true})}show()};
-const readQs=[['Who went to the park with Sam?','Mia','Alex','grandparents'],['Why did they go to a café?','It started to rain.','They were tired.','It was dark.'],['What did Sam drink?','Apple juice','Water','Tea'],['What will Sam do next weekend?','Visit grandparents','Go to school','Play football']];let readStep=0;function showReading(){const root=document.querySelector('#read-questions');if(readStep>=readQs.length){root.innerHTML='<p class="answer ok">Alle Fragen bearbeitet. Lies den Text noch einmal und erzähle die Geschichte laut.</p><button class="btn secondary" id="read-reset">Noch einmal</button>';root.querySelector('button').onclick=()=>{readStep=0;showReading()};return}root.innerHTML=`<h3>Frage ${readStep+1}/${readQs.length}</h3><div id="read-task"></div>`;const box=root.querySelector('#read-task');box.innerHTML=taskMarkup(readQs[readStep]);wireTask(box,readQs[readStep]);box.querySelector('.next').onclick=()=>{readStep++;showReading()}}showReading();
+document.querySelector('#word-start').onclick=()=>{const list=pick(renderWords(),5),box=document.querySelector('#word-practice');if(!list.length){box.textContent='Wähle zuerst Wörter aus.';return}let i=0;function show(){const w=list[i];box.innerHTML=`<p><strong>${i+1}/${list.length} · Deutsch:</strong> ${esc(w[1])}</p><input id="word-answer" aria-label="Englisches Wort" autocomplete="off" placeholder="English"><div class="row"><button class="btn" id="word-check">Prüfen</button><button class="btn secondary" id="word-next" hidden>Weiter</button></div><p id="word-result" class="answer" hidden role="status"></p>`;document.querySelector('#word-check').onclick=()=>{const val=document.querySelector('#word-answer').value.trim(),r=document.querySelector('#word-result');if(!val){r.hidden=false;r.textContent='Schreibe zuerst ein Wort.';return}const ok=val.toLowerCase()===w[0].toLowerCase();state.attempts++;if(ok)state.correct++;save();stats();r.hidden=false;r.className='answer '+(ok?'ok':'bad');observeAnswer(wordRef(w),ok);r.textContent=ok?'Richtig!':`Die Lösung ist: ${w[0]}`;document.querySelector('#word-check').disabled=true;document.querySelector('#word-next').hidden=false};document.querySelector('#word-answer').onkeydown=e=>{if(e.key==='Enter')document.querySelector('#word-check').click()};document.querySelector('#word-next').onclick=()=>{i++;if(i<list.length)show();else box.innerHTML='<p class="answer ok">Geschafft! Du kannst eine neue Runde starten.</p>'}}show()};
+document.querySelector('#quiz-topic').innerHTML='<option value="all">Alle Themen</option>'+lessons.map((l,i)=>`<option value="${i}">${esc(l.name)}</option>`).join('');document.querySelector('#quiz-start').onclick=()=>{const selected=qNode('quiz-topic').value,pool=lessons.flatMap((l,t)=>selected==='all'||+selected===t?l.q.map((q,j)=>({q,ref:grammarRef(t,j)})):[]),questions=pick(pool,Math.min(8,pool.length));let score=0,i=0,credited=false;const root=document.querySelector('#quiz-body');function show(){if(i===questions.length){if(!credited&&questions.length){credited=true;quest.tests++;quest.xp+=5;saveQuest()}root.innerHTML=`<div class="card"><h3>Ergebnis: ${score}/${questions.length}</h3><p class="stats">+5 XP · ${quest.xp} XP gesamt</p><p>${score===questions.length?'Super!': 'Lies die Erklärung zu deinen Fehlern und versuche es erneut.'}</p><button class="btn secondary" data-review>Zum Lernen</button></div>`;root.querySelector('[data-review]').onclick=()=>page('lessons');return}root.innerHTML=`<div class="card"><span class="pill">Frage ${i+1}/${questions.length}</span><div id="quiz-task"></div></div>`;const box=root.querySelector('#quiz-task');const {q,ref}=questions[i];box.innerHTML=taskMarkup(q);wireTask(box,q,ok=>{if(ok)score++},ref);box.addEventListener('advance',()=>{i++;show()},{once:true})}show()};
+const readQs=[['Who went to the park with Sam?','Mia','Alex','grandparents'],['Why did they go to a café?','It started to rain.','They were tired.','It was dark.'],['What did Sam drink?','Apple juice','Water','Tea'],['What will Sam do next weekend?','Visit grandparents','Go to school','Play football']];let readStep=0;function showReading(){const root=document.querySelector('#read-questions');if(readStep>=readQs.length){root.innerHTML='<p class="answer ok">Alle Fragen bearbeitet. Lies den Text noch einmal und erzähle die Geschichte laut.</p><button class="btn secondary" id="read-reset">Noch einmal</button>';root.querySelector('button').onclick=()=>{readStep=0;showReading()};return}root.innerHTML=`<h3>Frage ${readStep+1}/${readQs.length}</h3><div id="read-task"></div>`;const box=root.querySelector('#read-task');box.innerHTML=taskMarkup(readQs[readStep]);wireTask(box,readQs[readStep],null,readRef(readStep));box.querySelector('.next').onclick=()=>{readStep++;showReading()}}showReading();
 function speak(text){if(!('speechSynthesis'in window)){alert('Vorlesen wird auf diesem Gerät nicht unterstützt.');return}speechSynthesis.cancel();const u=new SpeechSynthesisUtterance(text);u.lang='en-GB';u.rate=.82;speechSynthesis.speak(u)}document.querySelector('#read-aloud').onclick=()=>speak(document.querySelector('#reading-text').innerText);document.querySelector('#stop-aloud').onclick=()=>{if('speechSynthesis'in window)speechSynthesis.cancel()};document.querySelector('#speak-writing').onclick=()=>speak(document.querySelector('#writing').value);
 document.querySelector('#check-writing').onclick=()=>{const t=document.querySelector('#writing').value.trim(),out=document.querySelector('#writing-feedback');if(!t){out.innerHTML='<p class="answer bad">Schreibe zuerst deine Nachricht.</p>';return}const checks=[['4–6 Sätze',t.split(/[.!?]+/).filter(Boolean).length>=4],['Vergangenheit (z. B. went, played, visited, was)',/\b(went|played|visited|was|were|had|did|saw|watched|ate|made)\b/i.test(t)],['Zukunft mit will',/\bwill\b/i.test(t)],['Eine Frage',t.includes('?')],['Begrüßung und Abschied',/\b(hi|hello|dear)\b/i.test(t)&&/\b(bye|see you|best wishes)\b/i.test(t)]];out.innerHTML='<div class="answer"><strong>Deine Checkliste:</strong><ul>'+checks.map(([label,ok])=>`<li>${ok?'✓':'○'} ${esc(label)}</li>`).join('')+'</ul></div>'};
-renderLesson();renderWords();stats();
+renderLesson();renderWords();stats();renderQuest();
 </script>
 <script src="./pwa.js"></script>
 </body></html>
